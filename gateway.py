@@ -9,7 +9,7 @@ Aliran data: Nodesensor > Gateway > Database/Web (Laravel API)
 
 Service ini:
   1. Menerima paket LoRa JSON dari nodesensor (RX CONTINUOUS)
-  2. Menambah envelope gateway (gateway_id, timestamp, rssi, snr)
+  2. Menambah envelope gateway (gateway_id, timestamp, rssi, snr, seq)
   3. Buffer FIFO ke SQLite lokal (datamanager.py)
   4. Mengirim ke API bila server tersedia; retry otomatis jika down
 
@@ -1077,6 +1077,27 @@ class Gateway:
                 return None
         return None
 
+    @staticmethod
+    def _as_seq(value: Any) -> Optional[int]:
+        """Parse nodesensor packet sequence (uint32, starts at 1) for PDR."""
+        if isinstance(value, bool):
+            return None
+        if isinstance(value, int):
+            seq = value
+        elif isinstance(value, float) and value.is_integer():
+            seq = int(value)
+        elif isinstance(value, str):
+            text = value.strip()
+            if not text.isdigit():
+                return None
+            seq = int(text)
+        else:
+            return None
+
+        if seq < 1:
+            return None
+        return seq
+
     def _extract_metrics(self, node_payload: dict[str, Any]) -> dict[str, float]:
         """Collect numeric metrics from nested metrics and/or legacy flat keys."""
         metrics: dict[str, float] = {}
@@ -1136,6 +1157,10 @@ class Gateway:
         battery = self._as_float(node_payload.get("battery"))
         if battery is not None:
             api_packet["battery"] = round(battery, 3)
+
+        seq = self._as_seq(node_payload.get("seq"))
+        if seq is not None:
+            api_packet["seq"] = seq
 
         return api_packet
 

@@ -96,6 +96,7 @@ def sample_packet(gateway_id: str, node_id: str) -> dict:
         "gateway_id": gateway_id,
         "node_id": node_id,
         "timestamp": datetime.now(ZoneInfo(os.getenv("LORA_TIMEZONE", "Asia/Jakarta"))).isoformat(),
+        "seq": int(time.time()) % 1_000_000 or 1,
         "battery": 3.92,
         "rssi": -82,
         "snr": 8.5,
