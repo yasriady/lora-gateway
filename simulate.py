@@ -2,7 +2,8 @@
 
 Reads delivery settings from gateway/.env (same keys as gateway.py / run.sh):
   LORA_GATEWAY_ID, LORA_API_TOKEN, LORA_SERVER_URL,
-  LORA_BUFFER_DB, LORA_RETRY_INTERVAL, LORA_REQUEST_TIMEOUT
+  LORA_BUFFER_DB, LORA_RETRY_INTERVAL, LORA_REQUEST_TIMEOUT,
+  LORA_MAX_BACKOFF, LORA_CIRCUIT_THRESHOLD
 """
 
 from __future__ import annotations
@@ -70,6 +71,8 @@ def build_config() -> dict:
     )
     retry_interval = env_float("LORA_RETRY_INTERVAL", 5.0)
     request_timeout = env_float("LORA_REQUEST_TIMEOUT", 10.0)
+    max_backoff = env_float("LORA_MAX_BACKOFF", 60.0)
+    circuit_threshold = int(env_float("LORA_CIRCUIT_THRESHOLD", 3.0))
     node_id = env_str("LORA_SIM_NODE_ID", DEFAULT_SIM_NODE_ID)
 
     if not api_token:
@@ -86,6 +89,8 @@ def build_config() -> dict:
         "database_path": database_path,
         "retry_interval": retry_interval,
         "request_timeout": request_timeout,
+        "max_backoff": max_backoff,
+        "circuit_threshold": circuit_threshold,
         "headers": headers,
     }
 
@@ -131,6 +136,8 @@ def main() -> None:
         retry_interval=cfg["retry_interval"],
         request_timeout=cfg["request_timeout"],
         headers=cfg["headers"],
+        max_backoff=cfg["max_backoff"],
+        circuit_threshold=cfg["circuit_threshold"],
     )
     data_manager.start()
 

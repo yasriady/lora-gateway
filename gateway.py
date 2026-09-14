@@ -305,6 +305,8 @@ DEFAULT_DATABASE_PATH: str = os.environ.get(
 )
 DEFAULT_RETRY_INTERVAL_S: float = float(os.environ.get("LORA_RETRY_INTERVAL", "5"))
 DEFAULT_REQUEST_TIMEOUT_S: float = float(os.environ.get("LORA_REQUEST_TIMEOUT", "10"))
+DEFAULT_MAX_BACKOFF_S: float = float(os.environ.get("LORA_MAX_BACKOFF", "60"))
+DEFAULT_CIRCUIT_THRESHOLD: int = int(os.environ.get("LORA_CIRCUIT_THRESHOLD", "3"))
 
 # Flat numeric fields accepted from nodesensor (and/or nested under "metrics")
 LEGACY_METRIC_KEYS: tuple[str, ...] = (
@@ -372,6 +374,8 @@ class DeliveryConfig:
     database_path: str = DEFAULT_DATABASE_PATH
     retry_interval: float = DEFAULT_RETRY_INTERVAL_S
     request_timeout: float = DEFAULT_REQUEST_TIMEOUT_S
+    max_backoff: float = DEFAULT_MAX_BACKOFF_S
+    circuit_threshold: int = DEFAULT_CIRCUIT_THRESHOLD
 
     def auth_headers(self) -> dict[str, str]:
         if not self.api_token:
@@ -1252,7 +1256,10 @@ class Gateway:
         print(f"Gateway ID        : {self.delivery.gateway_id}")
         print(f"Server URL        : {self.delivery.server_url}")
         print(f"Buffer DB         : {self.delivery.database_path}")
-        print(f"Retry interval    : {self.delivery.retry_interval}s")
+        print(
+            f"Retry interval    : {self.delivery.retry_interval}s "
+            f"(backoff up to {self.delivery.max_backoff:g}s)"
+        )
         print("=" * 60)
         print("Waiting Packet...")
         print("=" * 60)
@@ -1397,6 +1404,24 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default=DEFAULT_REQUEST_TIMEOUT_S,
         help=f"HTTP POST timeout in seconds (default: {DEFAULT_REQUEST_TIMEOUT_S}).",
     )
+    parser.add_argument(
+        "--max-backoff",
+        type=float,
+        default=DEFAULT_MAX_BACKOFF_S,
+        help=(
+            "Maximum seconds between retries after network errors "
+            f"(default: {DEFAULT_MAX_BACKOFF_S})."
+        ),
+    )
+    parser.add_argument(
+        "--circuit-threshold",
+        type=int,
+        default=DEFAULT_CIRCUIT_THRESHOLD,
+        help=(
+            "Consecutive network failures before delivery cools down "
+            f"(default: {DEFAULT_CIRCUIT_THRESHOLD})."
+        ),
+    )
     return parser
 
 
@@ -1415,6 +1440,8 @@ def main() -> int:
         database_path=args.database,
         retry_interval=args.retry_interval,
         request_timeout=args.request_timeout,
+        max_backoff=args.max_backoff,
+        circuit_threshold=args.circuit_threshold,
     )
 
     data_manager = DataManager(
@@ -1423,6 +1450,8 @@ def main() -> int:
         retry_interval=delivery.retry_interval,
         request_timeout=delivery.request_timeout,
         headers=delivery.auth_headers(),
+        max_backoff=delivery.max_backoff,
+        circuit_threshold=delivery.circuit_threshold,
     )
 
     radio = SX1276(

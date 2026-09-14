@@ -1,0 +1,195 @@
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   },
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   "battery": 3.96,
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   "seq": 1280
+Sep 14 06:45:18 Raspi lora-gateway[1040]: }
+Sep 14 06:45:18 Raspi lora-gateway[1040]: ------------------------------------------------------------
+Sep 14 06:45:18 Raspi lora-gateway[1040]: 2026-09-14 06:45:18 [WARNING] datamanager: Delivery failed for record 41602
+Sep 14 06:45:18 Raspi lora-gateway[1040]: Traceback (most recent call last):
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 198, in _new_conn
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     sock = connection.create_connection(
+Sep 14 06:45:18 Raspi lora-gateway[1040]:         (self._dns_host, self.port),
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     ...<2 lines>...
+Sep 14 06:45:18 Raspi lora-gateway[1040]:         socket_options=self.socket_options,
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     )
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/util/connection.py", line 60, in create_connection
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+Sep 14 06:45:18 Raspi lora-gateway[1040]:                ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/usr/lib/python3.13/socket.py", line 977, in getaddrinfo
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+Sep 14 06:45:18 Raspi lora-gateway[1040]:                ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Sep 14 06:45:18 Raspi lora-gateway[1040]: socket.gaierror: [Errno -3] Temporary failure in name resolution
+Sep 14 06:45:18 Raspi lora-gateway[1040]: The above exception was the direct cause of the following exception:
+Sep 14 06:45:18 Raspi lora-gateway[1040]: Traceback (most recent call last):
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 787, in urlopen
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     response = self._make_request(
+Sep 14 06:45:18 Raspi lora-gateway[1040]:         conn,
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     ...<10 lines>...
+Sep 14 06:45:18 Raspi lora-gateway[1040]:         **response_kw,
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     )
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 488, in _make_request
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     raise new_e
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 464, in _make_request
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     self._validate_conn(conn)
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     ~~~~~~~~~~~~~~~~~~~^^^^^^
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 1105, in _validate_conn
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     conn.connect()
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     ~~~~~~~~~~~~^^
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 704, in connect
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     self.sock = sock = self._new_conn()
+Sep 14 06:45:18 Raspi lora-gateway[1040]:                        ~~~~~~~~~~~~~~^^
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 205, in _new_conn
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     raise NameResolutionError(self.host, self, e) from e
+Sep 14 06:45:18 Raspi lora-gateway[1040]: urllib3.exceptions.NameResolutionError: <urllib3.connection.HTTPSConnection object at 0x75652920>: Failed to resolve 'lora-dev.apache.web.id' ([Errno -3] Temporary failure in name resolution)
+Sep 14 06:45:18 Raspi lora-gateway[1040]: The above exception was the direct cause of the following exception:
+Sep 14 06:45:18 Raspi lora-gateway[1040]: Traceback (most recent call last):
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/requests/adapters.py", line 667, in send
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     resp = conn.urlopen(
+Sep 14 06:45:18 Raspi lora-gateway[1040]:         method=request.method,
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     ...<9 lines>...
+Sep 14 06:45:18 Raspi lora-gateway[1040]:         chunked=chunked,
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     )
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 841, in urlopen
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     retries = retries.increment(
+Sep 14 06:45:18 Raspi lora-gateway[1040]:         method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     )
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/util/retry.py", line 519, in increment
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Sep 14 06:45:18 Raspi lora-gateway[1040]: urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='lora-dev.apache.web.id', port=443): Max retries exceeded with url: /api/v1/telemetry (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x75652920>: Failed to resolve 'lora-dev.apache.web.id' ([Errno -3] Temporary failure in name resolution)"))
+Sep 14 06:45:18 Raspi lora-gateway[1040]: During handling of the above exception, another exception occurred:
+Sep 14 06:45:18 Raspi lora-gateway[1040]: Traceback (most recent call last):
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/home/pi/tmp/gateway/datamanager.py", line 215, in _send
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     response = requests.post(
+Sep 14 06:45:18 Raspi lora-gateway[1040]:         self._server_url,
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     ...<2 lines>...
+Sep 14 06:45:18 Raspi lora-gateway[1040]:         timeout=self._request_timeout,
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     )
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/requests/api.py", line 115, in post
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     return request("post", url, data=data, json=json, **kwargs)
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/requests/api.py", line 59, in request
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     return session.request(method=method, url=url, **kwargs)
+Sep 14 06:45:18 Raspi lora-gateway[1040]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/requests/sessions.py", line 589, in request
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     resp = self.send(prep, **send_kwargs)
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/requests/sessions.py", line 703, in send
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     r = adapter.send(request, **kwargs)
+Sep 14 06:45:18 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/requests/adapters.py", line 700, in send
+Sep 14 06:45:18 Raspi lora-gateway[1040]:     raise ConnectionError(e, request=request)
+Sep 14 06:45:18 Raspi lora-gateway[1040]: requests.exceptions.ConnectionError: HTTPSConnectionPool(host='lora-dev.apache.web.id', port=443): Max retries exceeded with url: /api/v1/telemetry (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x75652920>: Failed to resolve 'lora-dev.apache.web.id' ([Errno -3] Temporary failure in name resolution)"))
+Sep 14 06:45:18 Raspi lora-gateway[1040]: 2026-09-14 06:45:18 [INFO] datamanager: Retry later: record 41602
+Sep 14 06:45:18 Raspi lora-gateway[1040]: 2026-09-14 06:45:18 [INFO] datamanager: Sending record 41602
+Sep 14 06:45:29 Raspi lora-gateway[1040]: 2026-09-14 06:45:29 [INFO] datamanager: Data buffered
+Sep 14 06:45:29 Raspi lora-gateway[1040]: 2026-09-14 06:45:29 [INFO] gateway: Buffered telemetry node=Esp32 metrics=humidity,temperature
+Sep 14 06:45:42 Raspi lora-gateway[1040]: ------------------------------------------------------------
+Sep 14 06:45:42 Raspi lora-gateway[1040]: Packet Received
+Sep 14 06:45:42 Raspi lora-gateway[1040]: Timestamp   : 2026-09-14 06:45:29
+Sep 14 06:45:42 Raspi lora-gateway[1040]: Length      : 82 Bytes
+Sep 14 06:45:42 Raspi lora-gateway[1040]: RSSI        : -45 dBm
+Sep 14 06:45:42 Raspi lora-gateway[1040]: SNR         : 10.25 dB
+Sep 14 06:45:42 Raspi lora-gateway[1040]: Payload HEX : 7B 22 6E 6F 64 65 5F 69 64 22 3A 22 45 73 70 33 32 22 2C 22 73 65 71 22 3A 31 32 38 31 2C 22 74 65 6D 70 65 72 61 74 75 72 65 22 3A 32 36 2E 35 30 2C 22 68 75 6D 69 64 69 74 79 22 3A 38 34 2E 33 30 2C 22 62 61 74 74 65 72 79 22 3A 33 2E 39 36 7D
+Sep 14 06:45:42 Raspi lora-gateway[1040]: Payload UTF8: {"node_id":"Esp32","seq":1281,"temperature":26.50,"humidity":84.30,"battery":3.96}
+Sep 14 06:45:42 Raspi lora-gateway[1040]: ------------------------------------------------------------
+Sep 14 06:45:42 Raspi lora-gateway[1040]: Payload JSON (pretty):
+Sep 14 06:45:42 Raspi lora-gateway[1040]: {
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   "node_id": "Esp32",
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   "seq": 1281,
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   "temperature": 26.5,
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   "humidity": 84.3,
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   "battery": 3.96
+Sep 14 06:45:42 Raspi lora-gateway[1040]: }
+Sep 14 06:45:42 Raspi lora-gateway[1040]: ------------------------------------------------------------
+Sep 14 06:45:42 Raspi lora-gateway[1040]: API envelope (buffered):
+Sep 14 06:45:42 Raspi lora-gateway[1040]: {
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   "gateway_id": "GW002",
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   "node_id": "Esp32",
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   "timestamp": "2026-09-14T06:45:29.061518+07:00",
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   "rssi": -45,
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   "snr": 10.25,
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   "metrics": {
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     "temperature": 26.5,
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     "humidity": 84.3
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   },
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   "battery": 3.96,
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   "seq": 1281
+Sep 14 06:45:42 Raspi lora-gateway[1040]: }
+Sep 14 06:45:42 Raspi lora-gateway[1040]: ------------------------------------------------------------
+Sep 14 06:45:42 Raspi lora-gateway[1040]: 2026-09-14 06:45:42 [WARNING] datamanager: Delivery failed for record 41602
+Sep 14 06:45:42 Raspi lora-gateway[1040]: Traceback (most recent call last):
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 198, in _new_conn
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     sock = connection.create_connection(
+Sep 14 06:45:42 Raspi lora-gateway[1040]:         (self._dns_host, self.port),
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     ...<2 lines>...
+Sep 14 06:45:42 Raspi lora-gateway[1040]:         socket_options=self.socket_options,
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     )
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/util/connection.py", line 85, in create_connection
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     raise err
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/util/connection.py", line 73, in create_connection
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     sock.connect(sa)
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     ~~~~~~~~~~~~^^^^
+Sep 14 06:45:42 Raspi lora-gateway[1040]: TimeoutError: timed out
+Sep 14 06:45:42 Raspi lora-gateway[1040]: The above exception was the direct cause of the following exception:
+Sep 14 06:45:42 Raspi lora-gateway[1040]: Traceback (most recent call last):
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 787, in urlopen
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     response = self._make_request(
+Sep 14 06:45:42 Raspi lora-gateway[1040]:         conn,
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     ...<10 lines>...
+Sep 14 06:45:42 Raspi lora-gateway[1040]:         **response_kw,
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     )
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 488, in _make_request
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     raise new_e
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 464, in _make_request
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     self._validate_conn(conn)
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     ~~~~~~~~~~~~~~~~~~~^^^^^^
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 1105, in _validate_conn
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     conn.connect()
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     ~~~~~~~~~~~~^^
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 704, in connect
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     self.sock = sock = self._new_conn()
+Sep 14 06:45:42 Raspi lora-gateway[1040]:                        ~~~~~~~~~~~~~~^^
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 207, in _new_conn
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     raise ConnectTimeoutError(
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     ...<2 lines>...
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     ) from e
+Sep 14 06:45:42 Raspi lora-gateway[1040]: urllib3.exceptions.ConnectTimeoutError: (<urllib3.connection.HTTPSConnection object at 0x756529d0>, 'Connection to lora-dev.apache.web.id timed out. (connect timeout=10.0)')
+Sep 14 06:45:42 Raspi lora-gateway[1040]: The above exception was the direct cause of the following exception:
+Sep 14 06:45:42 Raspi lora-gateway[1040]: Traceback (most recent call last):
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/requests/adapters.py", line 667, in send
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     resp = conn.urlopen(
+Sep 14 06:45:42 Raspi lora-gateway[1040]:         method=request.method,
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     ...<9 lines>...
+Sep 14 06:45:42 Raspi lora-gateway[1040]:         chunked=chunked,
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     )
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 841, in urlopen
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     retries = retries.increment(
+Sep 14 06:45:42 Raspi lora-gateway[1040]:         method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     )
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/urllib3/util/retry.py", line 519, in increment
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Sep 14 06:45:42 Raspi lora-gateway[1040]: urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='lora-dev.apache.web.id', port=443): Max retries exceeded with url: /api/v1/telemetry (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x756529d0>, 'Connection to lora-dev.apache.web.id timed out. (connect timeout=10.0)'))
+Sep 14 06:45:42 Raspi lora-gateway[1040]: During handling of the above exception, another exception occurred:
+Sep 14 06:45:42 Raspi lora-gateway[1040]: Traceback (most recent call last):
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/home/pi/tmp/gateway/datamanager.py", line 215, in _send
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     response = requests.post(
+Sep 14 06:45:42 Raspi lora-gateway[1040]:         self._server_url,
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     ...<2 lines>...
+Sep 14 06:45:42 Raspi lora-gateway[1040]:         timeout=self._request_timeout,
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     )
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/requests/api.py", line 115, in post
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     return request("post", url, data=data, json=json, **kwargs)
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/requests/api.py", line 59, in request
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     return session.request(method=method, url=url, **kwargs)
+Sep 14 06:45:42 Raspi lora-gateway[1040]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/requests/sessions.py", line 589, in request
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     resp = self.send(prep, **send_kwargs)
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/requests/sessions.py", line 703, in send
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     r = adapter.send(request, **kwargs)
+Sep 14 06:45:42 Raspi lora-gateway[1040]:   File "/usr/lib/python3/dist-packages/requests/adapters.py", line 688, in send
+Sep 14 06:45:42 Raspi lora-gateway[1040]:     raise ConnectTimeout(e, request=request)
+Sep 14 06:45:42 Raspi lora-gateway[1040]: requests.exceptions.ConnectTimeout: HTTPSConnectionPool(host='lora-dev.apache.web.id', port=443): Max retries exceeded with url: /api/v1/telemetry (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x756529d0>, 'Connection to lora-dev.apache.web.id timed out. (connect timeout=10.0)'))
+Sep 14 06:45:42 Raspi lora-gateway[1040]: 2026-09-14 06:45:42 [INFO] datamanager: Retry later: record 41602
+Sep 14 06:45:42 Raspi lora-gateway[1040]: 2026-09-14 06:45:42 [INFO] datamanager: Sending record 41602
+Sep 14 06:45:47 Raspi lora-gateway[1040]: 2026-09-14 06:45:47 [INFO] datamanager: Record delivered: 41602
+Sep 14 06:45:52 Raspi lora-gateway[1040]: 2026-09-14 06:45:52 [INFO] datamanager: Sending record 41603
+Sep 14 06:45:53 Raspi lora-gateway[1040]: 2026-09-14 06:45:53 [INFO] datamanager: Record delivered: 41603
+Sep 14 06:45:58 Raspi lora-gateway[1040]: 2026-09-14 06:45:58 [INFO] datamanager: Sending record 41604
