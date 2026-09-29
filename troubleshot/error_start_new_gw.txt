@@ -1,0 +1,44 @@
+pi@Raspi:~/tmp/gateway $ journalctl -xeu lora-gateway.service
+░░
+░░ Automatic restarting of the unit lora-gateway.service has been scheduled, as the result for
+░░ the configured Restart= setting for the unit.
+Sep 14 07:40:46 Raspi systemd[1]: lora-gateway.service: Failed to load environment files: No such file or directory
+Sep 14 07:40:46 Raspi systemd[1]: lora-gateway.service: Failed to spawn 'start' task: No such file or directory
+Sep 14 07:40:46 Raspi systemd[1]: lora-gateway.service: Failed with result 'resources'.
+░░ Subject: Unit failed
+░░ Defined-By: systemd
+░░ Support: https://www.debian.org/support
+░░
+░░ The unit lora-gateway.service has entered the 'failed' state with result 'resources'.
+Sep 14 07:40:46 Raspi systemd[1]: Failed to start lora-gateway.service - LoRa SX1276 Gateway (nodesensor -> buffer -> Laravel API).
+░░ Subject: A start job for unit lora-gateway.service has failed
+░░ Defined-By: systemd
+░░ Support: https://www.debian.org/support
+░░
+░░ A start job for unit lora-gateway.service has finished with a failure.
+░░
+░░ The job identifier is 7039 and the job result is failed.
+Sep 14 07:40:52 Raspi systemd[1]: lora-gateway.service: Scheduled restart job, restart counter is at 3.
+░░ Subject: Automatic restarting of a unit has been scheduled
+░░ Defined-By: systemd
+░░ Support: https://www.debian.org/support
+░░
+░░ Automatic restarting of the unit lora-gateway.service has been scheduled, as the result for
+░░ the configured Restart= setting for the unit.
+Sep 14 07:40:52 Raspi systemd[1]: lora-gateway.service: Failed to load environment files: No such file or directory
+Sep 14 07:40:52 Raspi systemd[1]: lora-gateway.service: Failed to spawn 'start' task: No such file or directory
+Sep 14 07:40:52 Raspi systemd[1]: lora-gateway.service: Failed with result 'resources'.
+░░ Subject: Unit failed
+░░ Defined-By: systemd
+░░ Support: https://www.debian.org/support
+░░
+░░ The unit lora-gateway.service has entered the 'failed' state with result 'resources'.
+Sep 14 07:40:52 Raspi systemd[1]: Failed to start lora-gateway.service - LoRa SX1276 Gateway (nodesensor -> buffer -> Laravel API).
+░░ Subject: A start job for unit lora-gateway.service has failed
+░░ Defined-By: systemd
+░░ Support: https://www.debian.org/support
+░░
+░░ A start job for unit lora-gateway.service has finished with a failure.
+░░
+░░ The job identifier is 7150 and the job result is failed.
+lines 1122-1163/1163 (END)
