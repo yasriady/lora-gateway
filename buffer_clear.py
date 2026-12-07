@@ -9,7 +9,7 @@ Usage:
     python3 buffer_clear.py --yes
     python3 buffer_clear.py --database /var/lib/lora-gateway/buffer.db --yes
     python3 buffer_clear.py --yes --vacuum
-"""
+""" 
 
 from __future__ import annotations
 
