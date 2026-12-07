@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kosongkan antrian SQLite lokal gateway (tabel buffer).
+"""Kosongkan antrian SQLite lokal gateway (tabel buffer)..
 
 Menghapus semua baris yang belum terkirim. File database tetap ada, jadi
 gateway yang sedang berjalan masih bisa menulis paket baru setelah ini.

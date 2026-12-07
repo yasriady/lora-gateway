@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ringkasan isi antrian SQLite lokal gateway (tabel buffer).
+"""Ringkasan isi antrian SQLite lokal gateway (tabel buffer)..
 
 Hanya membaca. Tidak mengirim, menghapus, atau mengubah baris.
 
