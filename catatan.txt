@@ -21,6 +21,12 @@ sudo journalctl -u lora-gateway -f
 # Hapus service:
 # sudo ./uninstall_service.sh
 
+# Lihat isi antrian lokal, lalu kosongkan (paket yang belum terkirim hilang):
+# python3 buffer_summary.py
+# python3 buffer_clear.py
+# python3 buffer_clear.py --yes
+# python3 buffer_clear.py --yes --vacuum
+
 
 Manual tanpa run.sh:
 ===========================
