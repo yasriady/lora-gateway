@@ -26,7 +26,7 @@ from typing import Any
 _GATEWAY_DIR = Path(__file__).resolve().parent
 _ENV_PATH = _GATEWAY_DIR / ".env"
 
-
+ 
 def load_dotenv(path: Path = _ENV_PATH) -> None:
     """Load KEY=VALUE pairs from .env (does not override existing variables)."""
     if not path.is_file():
